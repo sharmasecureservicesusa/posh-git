@@ -1,6 +1,60 @@
 # posh-git Release History
 
-## 1.0.0 - TBD
+## 1.1.0 - March 31, 2022
+
+### Added
+
+- `Remove-PoshGitFromProfile`
+  ([git-for-windows/build-extra#401](https://github.com/git-for-windows/build-extra/pull/401))
+  ([PR #877](https://github.com/dahlbyk/posh-git/pull/877))
+  Thanks @dscho
+
+### Fixed
+
+- Fix branch status when cherry-picking, merging, reverting
+  ([#818](https://github.com/dahlbyk/posh-git/issues/818))
+  ([PR #828](https://github.com/dahlbyk/posh-git/pull/828))
+  ([PR #894](https://github.com/dahlbyk/posh-git/pull/894))
+  Thanks @NihilityT
+- Fix tab expansion for PowerShell aliases to `git.exe`
+  ([#854](https://github.com/dahlbyk/posh-git/issues/854))
+  ([PR #855](https://github.com/dahlbyk/posh-git/pull/855))
+- Fix tab expansion for symbolic refs
+  ([#867](https://github.com/dahlbyk/posh-git/issues/867))
+  ([PR #868](https://github.com/dahlbyk/posh-git/pull/868))
+  Thanks @dmringo
+- Fix status inside `.github` directories
+  ([#873](https://github.com/dahlbyk/posh-git/issues/873))
+  ([PR #874](https://github.com/dahlbyk/posh-git/pull/874))
+  ([PR #893](https://github.com/dahlbyk/posh-git/pull/893))
+  Thanks @jethas-bennettjones
+- Version warning no longer flags VFS for Git
+  ([#860](https://github.com/dahlbyk/posh-git/issues/860))
+  ([PR #884](https://github.com/dahlbyk/posh-git/pull/884))
+  Thanks @shmuelie
+- Version warning no longer flags Git for Windows release candidates
+  ([#845](https://github.com/dahlbyk/posh-git/issues/845))
+  ([PR #885](https://github.com/dahlbyk/posh-git/pull/885))
+  Thanks @dscho
+
+### Chores
+
+- Migrated to GitHub Actions
+  ([PR #878](https://github.com/dahlbyk/posh-git/pull/878))
+  Thanks @dscho
+- Fixed Scoop install instructions
+  ([PR #862](https://github.com/dahlbyk/posh-git/pull/862))
+  Thanks @cjstewart88
+- Fix typo
+  ([PR #887](https://github.com/dahlbyk/posh-git/pull/887))
+  Thanks @bennett1412
+
+## 1.0.0 - March 10, 2021
+
+- Released to PowerShell Gallery.
+- Fate of Chocolatey to be determined.
+
+## 1.0.0-beta5 - February 14, 2021
 
 ### Added
 
@@ -11,8 +65,16 @@
   ([#257](https://github.com/dahlbyk/posh-git/issues/257))
   ([PR #779](https://github.com/dahlbyk/posh-git/pull/779))
   Thanks @csc027
-- Add example of BeforePath and AfterPath to README.md
-  ([PR #824](https://github.com/dahlbyk/posh-git/pull/824))
+- Autocomplete user-defined pretty formats
+  ([#786](https://github.com/dahlbyk/posh-git/issues/786))
+  ([PR #802](https://github.com/dahlbyk/posh-git/pull/802))
+  Thanks @rdnlsmith
+- Add warning for cygwin version of git, which does not play nicely
+  ([#771](https://github.com/dahlbyk/posh-git/issues/771))
+  ([PR #807](https://github.com/dahlbyk/posh-git/pull/807))
+- Add BeforePath and AfterPath settings
+  ([#821](https://github.com/dahlbyk/posh-git/pull/821))
+  ([PR #822](https://github.com/dahlbyk/posh-git/pull/822))
   Thanks @breisfeld Brad Reisfeld
 
 ### Changed
@@ -21,16 +83,37 @@
    always substituted for the user's home path. Before this change, when directly in your home dir, this setting would
    result in the full path displayed in the prompt e.g. `C:\Users\Keith`.  After this change, `~` will be displayed.
    The new behavior is consistent with how the home path is displayed in prompts in other shells on Linux.
+  ([#746](https://github.com/dahlbyk/posh-git/pull/746))
+  ([PR #801](https://github.com/dahlbyk/posh-git/pull/801))
+- Adds `--no-optional-locks` when invoking git to reduce conflicts with other tools.
+  ([PR #774](https://github.com/dahlbyk/posh-git/pull/774))
+  Thanks @jessehouwing
 
 ### Fixed
 
+- Put 'CACHE ERROR' in prompt when [GitStatusCache](https://github.com/cmarcusreid/git-status-cache) returns failure.
+  ([PR #759](https://github.com/dahlbyk/posh-git/pull/759))
+  Thanks @cmarcusreid
+- Honor EnableStashStatus when using cache
+  ([#761](https://github.com/dahlbyk/posh-git/pull/761))
+  ([PR #762](https://github.com/dahlbyk/posh-git/pull/762))
 - Register-ArgumentCompleter based tab-expansion in beta4 doesn't work with PowerShell aliases to git,tgit,gitk.
   ([#769](https://github.com/dahlbyk/posh-git/issues/769))
   ([PR #770](https://github.com/dahlbyk/posh-git/pull/770))
+- Module now works in (and is tested in) strict mode
+  ([PR #783](https://github.com/dahlbyk/posh-git/pull/783))
 - "git help --all" output breaks $GitTabSettings.AllCommands = $true.
   ([#788](https://github.com/dahlbyk/posh-git/issues/788))
   ([PR #790](https://github.com/dahlbyk/posh-git/pull/790))
   Thanks @dannoe
+- Fixed non-ascii git branch name garbled
+  ([PR #796](https://github.com/dahlbyk/posh-git/pull/796))
+  Thanks @LittleboyHarry
+- Fix tab completion of branches in different worktrees
+  ([PR #805](https://github.com/dahlbyk/posh-git/pull/805))
+  Thanks @wallybh
+- Using `DarkYellow` no longer results in extra `$Errors`
+  ([PR #806](https://github.com/dahlbyk/posh-git/pull/806))
 
 ## 1.0.0-beta4 - March 14, 2020
 
